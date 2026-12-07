@@ -1,0 +1,39 @@
+name: experiment
+# Manually triggered: builds a 50k-document index (BM25 + bge-small embeddings) and
+# evaluates bm25 / dense / hybrid / hybrid+rerank on all 500 questions (CPU runner).
+# With a GEMINI_API_KEY repository secret, also generates cited answers and judges them.
+on:
+  workflow_dispatch:
+    inputs:
+      max_docs: {description: "documents to index", default: "50000"}
+      generate_limit: {description: "questions for answer generation + judge (0 = skip)", default: "0"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: install
+        run: pip install -e ".[models]" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: get benchmark
+        run: git clone --depth 1 https://github.com/onyx-dot-app/EnterpriseRAG-Bench ../bench
+      - name: build index
+        run: python scripts/build_index.py --bench-root ../bench --max-docs ${{ inputs.max_docs }} --chunking structure --out indexes/structure
+      - name: retrieval eval
+        run: |
+          python scripts/run_eval.py --bench-root ../bench --index indexes/structure --mode bm25   --name bm25
+          python scripts/run_eval.py --bench-root ../bench --index indexes/structure --mode dense  --name dense
+          python scripts/run_eval.py --bench-root ../bench --index indexes/structure --mode hybrid --name hybrid
+          python scripts/run_eval.py --bench-root ../bench --index indexes/structure --mode hybrid \
+              --rerank cross-encoder/ms-marco-MiniLM-L-6-v2 --name hybrid-rerank
+      - name: answers + judge
+        if: ${{ inputs.generate_limit != '0' }}
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+        run: |
+          python scripts/run_eval.py --bench-root ../bench --index indexes/structure --mode hybrid \
+              --rerank cross-encoder/ms-marco-MiniLM-L-6-v2 --generate --judge --limit ${{ inputs.generate_limit }} --name answers
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: results, path: "results/\nindexes/structure/meta.json"}
