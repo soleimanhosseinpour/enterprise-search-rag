@@ -1,0 +1,194 @@
+{
+ "bm25": {
+  "config": {
+   "bench_root": "../bench",
+   "index": "indexes/structure",
+   "mode": "bm25",
+   "rerank": "none",
+   "candidates": 30,
+   "top_k": 8,
+   "limit": 0,
+   "types": "",
+   "generate": false,
+   "judge": false,
+   "name": "bm25"
+  },
+  "n": 500,
+  "context_recall": 0.8218633907463694,
+  "context_precision": 0.7217895619240604,
+  "hit_rate": 0.8617021276595744,
+  "mrr": 0.780435663627153,
+  "factuality": null,
+  "correctness": null,
+  "citation_valid_rate": null,
+  "abstention_accuracy": null,
+  "latency_total": {
+   "p50_ms": 1.2254619996383553,
+   "p95_ms": 1.702119349965869,
+   "p99_ms": 14.869473079661473,
+   "mean_ms": 1.5962263199817244
+  },
+  "latency_retrieve": {
+   "p50_ms": 1.2235240001245984,
+   "p95_ms": 1.7000802992242823,
+   "p99_ms": 14.867183570595442,
+   "mean_ms": 1.5940904480248719
+  },
+  "recall_by_type": {
+   "basic": 0.9085714285714286,
+   "completeness": 0.6462896825396826,
+   "conflicting_info": 0.975,
+   "constrained": 0.9833333333333333,
+   "high_level": null,
+   "info_not_found": null,
+   "intra_document_reasoning": 1.0,
+   "miscellaneous": 1.0,
+   "project_related": 0.70875,
+   "semantic": 0.616
+  }
+ },
+ "dense": {
+  "config": {
+   "bench_root": "../bench",
+   "index": "indexes/structure",
+   "mode": "dense",
+   "rerank": "none",
+   "candidates": 30,
+   "top_k": 8,
+   "limit": 0,
+   "types": "",
+   "generate": false,
+   "judge": false,
+   "name": "dense"
+  },
+  "n": 500,
+  "context_recall": 0.6166430260047282,
+  "context_precision": 0.51779473633425,
+  "hit_rate": 0.674468085106383,
+  "mrr": 0.5698530901722391,
+  "factuality": null,
+  "correctness": null,
+  "citation_valid_rate": null,
+  "abstention_accuracy": null,
+  "latency_total": {
+   "p50_ms": 60.068172000228515,
+   "p95_ms": 115.31260239962647,
+   "p99_ms": 131.01767011014087,
+   "mean_ms": 63.81831392402637
+  },
+  "latency_retrieve": {
+   "p50_ms": 60.05961399978332,
+   "p95_ms": 115.30412539959796,
+   "p99_ms": 131.00902860967832,
+   "mean_ms": 63.81006031000652
+  },
+  "recall_by_type": {
+   "basic": 0.7085714285714285,
+   "completeness": 0.3690277777777778,
+   "conflicting_info": 0.725,
+   "constrained": 0.9166666666666666,
+   "high_level": null,
+   "info_not_found": null,
+   "intra_document_reasoning": 0.8,
+   "miscellaneous": 1.0,
+   "project_related": 0.5860416666666667,
+   "semantic": 0.328
+  }
+ },
+ "hybrid": {
+  "config": {
+   "bench_root": "../bench",
+   "index": "indexes/structure",
+   "mode": "hybrid",
+   "rerank": "none",
+   "candidates": 30,
+   "top_k": 8,
+   "limit": 0,
+   "types": "",
+   "generate": false,
+   "judge": false,
+   "name": "hybrid"
+  },
+  "n": 500,
+  "context_recall": 0.8287816616008106,
+  "context_precision": 0.6862234645631303,
+  "hit_rate": 0.8787234042553191,
+  "mrr": 0.7464336372847011,
+  "factuality": null,
+  "correctness": null,
+  "citation_valid_rate": null,
+  "abstention_accuracy": null,
+  "latency_total": {
+   "p50_ms": 63.08201550018566,
+   "p95_ms": 121.5830479000942,
+   "p99_ms": 131.447528090348,
+   "mean_ms": 67.87960677599949
+  },
+  "latency_retrieve": {
+   "p50_ms": 63.076672500301356,
+   "p95_ms": 121.5772258993638,
+   "p99_ms": 131.442049079169,
+   "mean_ms": 67.87397954201697
+  },
+  "recall_by_type": {
+   "basic": 0.9371428571428572,
+   "completeness": 0.5477579365079366,
+   "conflicting_info": 0.875,
+   "constrained": 0.9833333333333333,
+   "high_level": null,
+   "info_not_found": null,
+   "intra_document_reasoning": 0.975,
+   "miscellaneous": 1.0,
+   "project_related": 0.6643055555555556,
+   "semantic": 0.656
+  }
+ },
+ "hybrid-rerank": {
+  "config": {
+   "bench_root": "../bench",
+   "index": "indexes/structure",
+   "mode": "hybrid",
+   "rerank": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+   "candidates": 30,
+   "top_k": 8,
+   "limit": 0,
+   "types": "",
+   "generate": false,
+   "judge": false,
+   "name": "hybrid-rerank"
+  },
+  "n": 500,
+  "context_recall": 0.8177355623100304,
+  "context_precision": 0.7061537728566604,
+  "hit_rate": 0.8829787234042553,
+  "mrr": 0.7768819655521783,
+  "factuality": null,
+  "correctness": null,
+  "citation_valid_rate": null,
+  "abstention_accuracy": null,
+  "latency_total": {
+   "p50_ms": 2820.7717855002556,
+   "p95_ms": 2862.648334800042,
+   "p99_ms": 2905.741368109366,
+   "mean_ms": 2806.6993108159963
+  },
+  "latency_retrieve": {
+   "p50_ms": 34.929878000184544,
+   "p95_ms": 44.160644850671815,
+   "p99_ms": 47.85247666995928,
+   "mean_ms": 35.8096598380107
+  },
+  "recall_by_type": {
+   "basic": 0.9428571428571428,
+   "completeness": 0.49442460317460313,
+   "conflicting_info": 0.9,
+   "constrained": 0.9,
+   "high_level": null,
+   "info_not_found": null,
+   "intra_document_reasoning": 1.0,
+   "miscellaneous": 1.0,
+   "project_related": 0.5861805555555556,
+   "semantic": 0.648
+  }
+ }
+}

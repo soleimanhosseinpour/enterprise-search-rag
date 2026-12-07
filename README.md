@@ -42,14 +42,34 @@ completeness 0.63 · constrained 0.95 · conflicting-info 0.97.
 Keyword search breaks down on *semantic* questions (few shared words), which is the gap that dense and
 hybrid retrieval are meant to close; see the full experiment below.
 
-### Full experiment (run on GPU — fill in from `results/*.json`)
+### Retrieval comparison (GitHub Actions CPU runner, 20k-doc subset, all 500 questions, top-8 chunks)
 
-| Retrieval | Rerank | Recall | Precision | Factuality | Correctness | P95 total | P99 total |
+All gold documents + random distractors (20,000 docs → 95,013 structure-aware chunks);
+embeddings `BAAI/bge-small-en-v1.5` (256-token cap), reranker `cross-encoder/ms-marco-MiniLM-L-6-v2` on the top 30.
+
+| Retrieval | Context Recall | Context Precision | Hit@8 | MRR | Recall on *semantic* Qs | Latency P95 | P99 |
 |---|---|---|---|---|---|---|---|
-| BM25 | – | | | | | | |
-| Dense | – | | | | | | |
-| Hybrid (RRF) | – | | | | | | |
-| Hybrid (RRF) | MiniLM CE | | | | | | |
+| BM25 | 0.822 | **0.722** | 0.862 | **0.780** | 0.62 | **2 ms** | 15 ms |
+| Dense (bge-small) | 0.617 | 0.518 | 0.674 | 0.570 | 0.33 | 115 ms | 131 ms |
+| Hybrid (RRF) | **0.829** | 0.686 | 0.879 | 0.746 | **0.66** | 122 ms | 131 ms |
+| Hybrid + rerank | 0.818 | 0.706 | **0.883** | 0.777 | 0.65 | 2.9 s | 2.9 s |
+
+**Findings**
+
+* **A small general-purpose embedder loses to BM25 on company data.** The corpus is full of
+  internal names, ticket ids, metric names and config keys; exact-term matching wins on most
+  question types, and bge-small is weakest exactly on the *semantic* questions (0.33).
+* **Hybrid is still the best for recall**: fusing both lists keeps BM25's strengths and adds the
+  documents only the embedder finds (semantic questions 0.62 → 0.66, basic 0.91 → 0.94).
+* **Reranking improves ordering, not coverage**: MRR and precision go up versus plain hybrid,
+  but on CPU it costs ~2.8 s per query at P95. That is the latency/quality trade-off P95 makes
+  visible; on a GPU (or with a smaller candidate list) it drops to tens of milliseconds.
+* Indexing throughput on the CPU runner: ~13 chunks/s for embeddings (≈2 h for 95k chunks),
+  versus ~4 min for BM25. Large corpora need a GPU or a lighter embedder.
+
+Next experiments: a stronger embedder (`bge-base`, `e5-base`) on GPU, the full 512k corpus, and
+answer generation with the LLM judge (Factuality, Correctness) via
+`gh workflow run experiment.yml -f generate_limit=100` once a `GEMINI_API_KEY` secret is set.
 
 ## Quick start
 
