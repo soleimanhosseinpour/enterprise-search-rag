@@ -49,6 +49,8 @@ def build_index(docs: Iterable[Document], out_dir: str | Path, cfg: IndexConfig,
         for i in range(0, len(chunks), 4096):
             batch = chunks[i : i + 4096]
             vs.add([c.chunk_id for c in batch], embedder.embed_documents([c.text for c in batch]))
+            done = min(i + 4096, len(chunks))
+            print(f"embedded {done}/{len(chunks)} chunks ({done / (time.time() - t0):.0f}/s)", flush=True)
         vs.save()
         meta["embed_seconds"] = round(time.time() - t0, 1)
     (out / "meta.json").write_text(json.dumps(meta, indent=2))

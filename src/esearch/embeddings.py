@@ -30,17 +30,19 @@ class SentenceTransformerEmbedder(Embedder):
     BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
     def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5", device: str | None = None,
-                 batch_size: int = 64):
+                 batch_size: int = 64, max_seq_length: int = 256):
         from sentence_transformers import SentenceTransformer
 
         self.model_name = model_name
         self.model = SentenceTransformer(model_name, device=device)
+        # chunks are ~200 words; 256 tokens covers most of them and halves CPU cost vs 512
+        self.model.max_seq_length = max_seq_length
         self.dim = self.model.get_sentence_embedding_dimension()
         self.batch_size = batch_size
 
     def embed_documents(self, texts: list[str]) -> np.ndarray:
         return self.model.encode(texts, batch_size=self.batch_size, normalize_embeddings=True,
-                                 show_progress_bar=len(texts) > 5000, convert_to_numpy=True
+                                 show_progress_bar=False, convert_to_numpy=True
                                  ).astype(np.float32)
 
     def embed_query(self, text: str) -> np.ndarray:
