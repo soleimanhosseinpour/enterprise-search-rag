@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esearch"
+version = "0.1.0"
+description = "Enterprise search over Slack, email, Jira and Confluence with hybrid retrieval, reranking and enforced citations"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "bm25s>=0.2",
+  "google-genai>=1.0",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "httpx>=0.27",
+  "pydantic>=2",
+]
+
+[project.optional-dependencies]
+models = ["sentence-transformers>=3.0", "torch"]
+qdrant = ["qdrant-client>=1.12"]
+dev = ["pytest>=8", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
